@@ -11,7 +11,7 @@ const Sidebar = ({ api }) => {
     // fetch categories
     api.get('/categories').then(res => setCategories(res.data)).catch(console.error);
     // fetch recent posts (first page limited)
-    api.get('/posts?size=5').then(res => setRecent(res.data.posts)).catch(console.error);
+    api.get('/posts?limit=5').then(res => setRecent(res.data.posts)).catch(console.error);
   }, [api]);
 
   const handleSearch = (e) => {

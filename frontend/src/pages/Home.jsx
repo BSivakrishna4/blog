@@ -32,7 +32,7 @@ const Home = () => {
       };
       const { data } = await api.get("/posts", { params });
       setPosts(data.posts);
-      setTotal(data.total);
+      setTotal(data.pagination?.total || 0);
     } catch (err) {
       console.error(err);
     } finally {

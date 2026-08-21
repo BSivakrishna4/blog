@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, MessageCircle } from 'react-icons/lu';
+import { FaHeart, FaComment } from 'react-icons/fa';
 
 const BlogCard = ({ post }) => {
-  const { id, title, thumbnail, created_at, author, category, likes, comments } = post;
+  const { id, title, thumbnail, created_at, author, category, likes_count, likes } = post;
   const formattedDate = new Date(created_at).toLocaleDateString();
 
   return (
@@ -19,8 +19,8 @@ const BlogCard = ({ post }) => {
         <h2 className="text-xl font-semibold line-clamp-2">{title}</h2>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{category?.name} • {formattedDate}</p>
         <div className="flex items-center justify-between mt-3 text-gray-600 dark:text-gray-300">
-          <span className="flex items-center"><Heart className="mr-1" />{likes}</span>
-          <span className="flex items-center"><MessageCircle className="mr-1" />{comments}</span>
+          <span className="flex items-center gap-1"><FaHeart className="text-red-400" />{likes_count || likes || 0}</span>
+          <span className="flex items-center gap-1"><FaComment className="text-blue-400" /></span>
         </div>
         <Link
           to={`/posts/${id}`}
